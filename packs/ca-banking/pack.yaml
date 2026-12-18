@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Packs. Proprietary: see LICENSE.
+pack: ca-banking
+title: Canadian banking readiness
+version: 0.1.0.dev0
+jurisdiction: CA
+status: skeleton
+regulations:
+  - OSFI E-23
+  - OSFI B-13
+  - OSFI E-21
+  - OSFI B-10
+  - PIPEDA
+  - Quebec Law 25
+  - FINTRAC
+contents:
+  ontology: []      # LinkML schemas (ontology/)
+  shapes: []        # SHACL shapes (shapes/)
+  rules: []         # Regulation-as-Code obligations (rules/)
+  sutras: []        # Exam Room screens (sutras/)

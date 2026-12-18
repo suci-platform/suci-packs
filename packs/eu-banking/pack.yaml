@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Packs. Proprietary: see LICENSE.
+pack: eu-banking
+title: EU banking readiness
+version: 0.1.0.dev0
+jurisdiction: EU
+status: skeleton
+regulations:
+  - DORA
+  - EU AI Act (Art. 12, 19, 50)
+  - GDPR
+  - BCBS 239 / ECB RDARR
+  - EBA guidelines
+  - eIDAS 2
+  - MAR
+contents:
+  ontology: []      # LinkML schemas (ontology/)
+  shapes: []        # SHACL shapes (shapes/)
+  rules: []         # Regulation-as-Code obligations (rules/)
+  sutras: []        # Exam Room screens (sutras/)

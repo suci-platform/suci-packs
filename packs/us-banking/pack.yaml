@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Packs. Proprietary: see LICENSE.
+pack: us-banking
+title: US banking readiness
+version: 0.1.0.dev0
+jurisdiction: US
+status: skeleton
+regulations:
+  - SEC 17a-4
+  - FINRA 4511
+  - SR 11-7
+  - NYDFS Part 500
+  - GLBA / Reg S-P
+  - SOX
+  - BSA/AML
+contents:
+  ontology: []      # LinkML schemas (ontology/)
+  shapes: []        # SHACL shapes (shapes/)
+  rules: []         # Regulation-as-Code obligations (rules/)
+  sutras: []        # Exam Room screens (sutras/)

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/suci-platform/suci-packs/schema/pack.schema.json",
+  "title": "Sūci Regulatory Readiness Pack manifest",
+  "type": "object",
+  "required": ["pack", "title", "version", "jurisdiction", "regulations", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "pack": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "title": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(\\.dev\\d+)?$" },
+    "jurisdiction": { "enum": ["EU", "US", "CA"] },
+    "status": { "enum": ["skeleton", "draft", "reviewed", "released"] },
+    "regulations": { "type": "array", "minItems": 1, "items": { "type": "string" }, "uniqueItems": true },
+    "contents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ontology": { "type": "array", "items": { "type": "string" } },
+        "shapes": { "type": "array", "items": { "type": "string" } },
+        "rules": { "type": "array", "items": { "type": "string" } },
+        "sutras": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
