@@ -34,6 +34,18 @@ dates are in the [product document](https://github.com/suci-platform/suci-docs/b
 uv run --extra test pytest           # or: uv run tools/check_packs.py
 ```
 
+## Compile an ontology
+
+```bash
+uv run tools/compile_ontology.py tests/fixtures/suci-test.yaml --out build/suci-test
+```
+
+This turns a LinkML schema into an **ontology bundle**: `ontology.ttl` (OWL), `shapes.ttl` (SHACL) and `bundle.json`, which holds
+the LinkML source, both Turtle texts, their SHA-256 hashes, the ontology IRI and its version IRI (`<schema id>/<schema version>`).
+Sūci Server checks the hashes, signs the bundle and publishes it as an immutable ontology Edition. The schema needs an `id`, a
+`name` and a semver-like `version`, or the compiler refuses it. The output is byte-identical on every run (blank nodes are
+labelled by W3C RDFC-1.0 canonicalisation and triples are sorted), so a re-run can be checked against a published Edition.
+
 ## Licence
 
 Proprietary. All rights reserved. See [LICENSE](LICENSE).

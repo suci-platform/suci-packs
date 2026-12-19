@@ -1,0 +1,112 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Test Data. Proprietary: see LICENSE.
+# The Sūci test ontology (LinkML): just what the user journeys and the tests need. It maps to FIBO where FIBO has the concept, so the
+# same data can later be validated against FIBO itself. (The FIBO mappings are to be verified against the FIBO release in use.)
+id: https://ns.suci.example/test
+name: suci_test
+title: Sūci test ontology
+version: 0.1.0
+license: Proprietary (see LICENSE)
+prefixes:
+  linkml: https://w3id.org/linkml/
+  suci: https://ns.suci.example/test#
+  fibo-be-le-lp: https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/
+  prov: http://www.w3.org/ns/prov#
+  org: http://www.w3.org/ns/org#
+  xsd: http://www.w3.org/2001/XMLSchema#
+default_prefix: suci
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  LegalEntity:
+    description: A legal person (a bank, a counterparty, a subsidiary).
+    exact_mappings: [fibo-be-le-lp:LegalEntity]
+    slots: [lei, legal_name, country, parent]
+  Counterparty:
+    is_a: LegalEntity
+    description: A legal entity the bank has exposure to.
+    slots: [sector, rating]
+  Document:
+    description: A governed document, held as Editions at a Call Number.
+    abstract: true
+    slots: [title, owner, effective_from, classification]
+  Policy:
+    is_a: Document
+    description: A governing policy; it outranks procedures and handbooks when they disagree.
+    slots: [limits, approvers]
+  Procedure:
+    is_a: Document
+    slots: [implements, quotes_limits]
+  Handbook:
+    is_a: Document
+    slots: [quotes_limits]
+  Minutes:
+    is_a: Document
+    slots: [committee, decisions]
+  ModelDocument:
+    is_a: Document
+    slots: [model]
+  Limit:
+    description: A limit stated in a policy. A limit needs an amount, a currency and a scope.
+    slots: [limit_type, amount, currency, scope, applies_to_sector, excess_approver]
+    slot_usage:
+      amount: {required: true}
+      currency: {required: true}
+      scope: {required: true}
+  Control:
+    slots: [control_id, title, owner, evidences]
+  Obligation:
+    description: A requirement from a regulation, linked to the controls that meet it.
+    slots: [regulation, article, text, met_by]
+  Model:
+    slots: [model_id, title, owner, tier, last_validated, in_scope_of]
+  Committee:
+    exact_mappings: [org:OrganizationalUnit]
+    slots: [title]
+  Role:
+    exact_mappings: [org:Role]
+    slots: [title]
+
+enums:
+  LimitScope:
+    permissible_values: {LEGAL_ENTITY: {}, PORTFOLIO: {}, COUNTERPARTY_GROUP: {}}
+  Classification:
+    permissible_values: {PUBLIC: {}, INTERNAL: {}, CONFIDENTIAL: {}, RESTRICTED: {}}
+  Sector:
+    permissible_values: {BANK: {}, NON_BANK_FINANCIAL: {}, CORPORATE: {}, SOVEREIGN: {}}
+
+slots:
+  lei: {pattern: "^[A-Z0-9]{18}[0-9]{2}$", identifier: true}
+  legal_name: {required: true}
+  country: {pattern: "^[A-Z]{2}$"}
+  parent: {range: LegalEntity}
+  sector: {range: Sector}
+  rating: {}
+  title: {}
+  owner: {range: Role}
+  effective_from: {range: date}
+  classification: {range: Classification}
+  limits: {range: Limit, multivalued: true}
+  approvers: {range: Role, multivalued: true}
+  implements: {range: Policy}
+  quotes_limits: {range: Limit, multivalued: true}
+  committee: {range: Committee}
+  decisions: {multivalued: true}
+  model: {range: Model}
+  limit_type: {}
+  amount: {range: decimal}
+  currency: {pattern: "^[A-Z]{3}$"}
+  scope: {range: LimitScope}
+  applies_to_sector: {range: Sector}
+  excess_approver: {range: Role, multivalued: true}
+  control_id: {pattern: "^CTL-[A-Z]{2}-[0-9]{3}$"}
+  evidences: {multivalued: true}
+  regulation: {}
+  article: {}
+  text: {}
+  met_by: {range: Control, multivalued: true}
+  model_id: {}
+  tier: {range: integer}
+  last_validated: {range: date}
+  in_scope_of: {multivalued: true}

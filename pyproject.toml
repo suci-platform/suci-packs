@@ -4,7 +4,7 @@ name = "suci-packs"
 version = "0.1.0.dev0"
 description = "Sūci Regulatory Readiness Packs: ontology, SHACL shapes, Regulation-as-Code rules and Exam Room screens per jurisdiction."
 requires-python = ">=3.12"
-dependencies = ["pyyaml>=6", "jsonschema>=4"]
+dependencies = ["pyyaml>=6", "jsonschema>=4", "linkml>=1.9", "rdflib>=7"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
